@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YGO Copilot · KT</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="header">
+      <div id="header-left">
+        <span id="deck-label">KT</span>
+        <span id="turn-info">—</span>
+        <span id="phase-badge" class="badge">—</span>
+      </div>
+      <div id="header-right">
+        <span id="conn-dot" class="dot offline" title="连接状态"></span>
+        <span id="conn-label">等待游戏</span>
+      </div>
+    </header>
+
+    <div id="lp-bar">
+      <div class="lp-player">
+        <span class="lp-name" id="my-name">我方</span>
+        <span class="lp-value" id="my-lp">8000</span>
+      </div>
+      <div class="lp-vs">VS</div>
+      <div class="lp-player right">
+        <span class="lp-value" id="opp-lp">8000</span>
+        <span class="lp-name" id="opp-name">对方</span>
+      </div>
+    </div>
+
+    <!-- 下一步指导（最高优先级） -->
+    <section id="coach-panel" class="panel">
+      <div class="panel-header">
+        <span class="panel-icon">▶</span>
+        <span class="panel-title">下一步指导</span>
+        <span id="coach-turn-tag" class="tag"></span>
+      </div>
+      <div id="coach-content" class="coach-content">
+        <div class="coach-what" id="coach-what">等待游戏开始...</div>
+        <div class="coach-why" id="coach-why"></div>
+      </div>
+    </section>
+
+    <!-- 手牌 -->
+    <section id="hand-panel" class="panel">
+      <div class="panel-header">
+        <span class="panel-icon">🃏</span>
+        <span class="panel-title">我的手牌</span>
+        <span id="hand-count" class="count-badge">0</span>
+      </div>
+      <div id="hand-cards" class="card-list"></div>
+    </section>
+
+    <!-- 场地状态 -->
+    <section id="field-panel" class="panel">
+      <div class="panel-header">
+        <span class="panel-icon">⚔</span>
+        <span class="panel-title">场地</span>
+      </div>
+      <div id="field-content" class="field-grid">
+        <div class="field-zone">
+          <div class="field-zone-label">我方怪兽</div>
+          <div id="my-monsters" class="card-list mini"></div>
+        </div>
+        <div class="field-zone">
+          <div class="field-zone-label">我方魔陷</div>
+          <div id="my-spells" class="card-list mini"></div>
+        </div>
+        <div class="field-zone right">
+          <div class="field-zone-label">对方怪兽</div>
+          <div id="opp-monsters" class="card-list mini"></div>
+        </div>
+        <div class="field-zone right">
+          <div class="field-zone-label">对方魔陷</div>
+          <div id="opp-spells" class="card-list mini"></div>
+        </div>
+      </div>
+      <div id="grave-banish-row" class="grave-row">
+        <span id="my-grave">墓地: —</span>
+        <span id="my-banish">除外: —</span>
+        <span class="separator">|</span>
+        <span id="opp-grave">对方墓地: —</span>
+        <span id="opp-banish">对方除外: —</span>
+      </div>
+    </section>
+
+    <!-- 手坑交互记录 -->
+    <section id="interaction-panel" class="panel">
+      <div class="panel-header">
+        <span class="panel-icon">⚡</span>
+        <span class="panel-title">手坑交互</span>
+        <span id="interaction-count" class="count-badge">0</span>
+      </div>
+      <div id="interaction-list" class="interaction-list">
+        <div class="empty-tip">暂无手坑命中记录</div>
+      </div>
+    </section>
+
+    <!-- 展开路线 -->
+    <section id="route-panel" class="panel">
+      <div class="panel-header">
+        <span class="panel-icon">📋</span>
+        <span class="panel-title">展开路线</span>
+        <span id="route-match-tag" class="tag"></span>
+      </div>
+      <div id="route-list" class="route-list">
+        <div class="empty-tip">检测手牌中...</div>
+      </div>
+    </section>
+
+    <!-- 对局情报 -->
+    <section id="matchup-panel" class="panel collapsed">
+      <div class="panel-header clickable" onclick="togglePanel('matchup-panel')">
+        <span class="panel-icon">📊</span>
+        <span class="panel-title">对局情报</span>
+        <span class="collapse-arrow">›</span>
+      </div>
+      <div id="matchup-content" class="matchup-content"></div>
+    </section>
+
+    <!-- Chain窗口（SelectChain时展示） -->
+    <section id="chain-panel" class="panel hidden">
+      <div class="panel-header chain-header">
+        <span class="panel-icon">🔗</span>
+        <span class="panel-title">连锁窗口</span>
+      </div>
+      <div id="chain-content" class="chain-content">
+        <div id="chain-advice" class="chain-advice"></div>
+        <div id="chain-cards-list" class="card-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
